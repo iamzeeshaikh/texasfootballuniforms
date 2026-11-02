@@ -40,9 +40,12 @@ export const metadata: Metadata = {
     google: "C8wtjtViAPcmzX9QYIbHkaYWyPMkQ7X9qwFyRJ9JIbs",
   },
   icons: {
-    icon: "/icon.svg",
-    apple: "/icon.svg",
-    shortcut: "/icon.svg",
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+    ],
+    apple: "/apple-touch-icon.png",
+    shortcut: "/favicon.ico",
   },
   ...createMetadata({
     title: "Custom Football Uniforms in Texas | Jerseys & Team Kits",
