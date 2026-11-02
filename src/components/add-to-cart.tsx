@@ -222,7 +222,7 @@ export function AddToCart({ product }: { product: CartProduct }) {
               href="#quote-form"
               className="font-semibold text-[var(--color-red)] underline decoration-[var(--color-gold)] underline-offset-4"
             >
-              Or ask for a written quote
+              Or ask for a quote
             </a>
             .
           </span>
