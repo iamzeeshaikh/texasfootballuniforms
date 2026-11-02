@@ -1114,7 +1114,7 @@ const productLongSections: Record<string, (l: ContentLinks) => LongSection[]> = 
           tail: `to understand how decoration methods that work well on blank bases translate into a finished garment that matches professionally produced sublimated alternatives.`,
         },
         {
-          lead: `Camp organizers benefit most directly from the size range flexibility in blank jersey ordering. When registration numbers are uncertain and athlete ages span a wide range, having a single blank available from youth small through adult 3XL means the program can handle late registrations without a separate emergency order.`,
+          lead: `Camp organizers benefit most directly from the size range flexibility in blank jersey ordering. When registration numbers are uncertain and athlete ages span a wide range, having a single blank available from youth XS through adult 5XL means the program can handle late registrations without a separate emergency order.`,
         },
       ],
     },
@@ -1151,6 +1151,23 @@ const productLongSections: Record<string, (l: ContentLinks) => LongSection[]> = 
         },
         {
           lead: `Programs ordering blanks for camp or event use should consider whether the jersey will need to hold up to multiple washings or serve primarily as a single-event piece. That decision affects which construction weight and decoration method produces the most cost-effective result.`,
+        },
+      ],
+    },
+    {
+      heading: "Blank Football Jerseys for Printing, With No Name or Number",
+      subheading: "What a plain jersey order looks like from quote to delivery.",
+      paragraphs: [
+        {
+          lead: `Most coaches who ask for blank football jerseys want a jersey with no name and no number on it yet. Some hand the order to a local print shop. Some let the booster club add numbers in a garage over a weekend. Others just want plain practice tops in team colors. Tell us which one it is on the quote, and say how the decoration will go on, because screen print, heat transfer and custom numbering each sit best on a slightly different mesh.`,
+        },
+        {
+          lead: `Blank team orders start at 10 jerseys per design, from $32.99 per jersey. Sizes run from youth XS to adult 5XL in the same fabric, so a feeder squad and a varsity roster can share one blank and still match on the field. If you would rather skip the print shop and have us add them, our`,
+          link: { href: "/custom-number-football-jerseys/", label: "custom number football jerseys" },
+          tail: `page shows how numbering is handled on the same build.`,
+        },
+        {
+          lead: `You get a free mockup within 24 hours of sending the colors. Production takes 1 to 2 weeks after you approve the design, shipping is free anywhere in the US, and the order is paid by PayPal invoice once the proof is signed off.`,
         },
       ],
     },
@@ -1475,6 +1492,11 @@ const productLongSections: Record<string, (l: ContentLinks) => LongSection[]> = 
         },
         {
           lead: `Programs with uncertain roster sizes should establish a confirmed minimum early in the process and treat additional orders as a planned secondary run. Splitting an order because roster count was uncertain at the start typically costs more per unit than ordering correctly the first time.`,
+        },
+        {
+          lead: `Booster clubs that would rather number the jerseys themselves can start from`,
+          link: { href: "/blank-football-jerseys/", label: "blank football jerseys with no numbers" },
+          tail: `and send the same roster sheet to their local printer.`,
         },
       ],
     },
@@ -2420,7 +2442,11 @@ const productLongSections: Record<string, (l: ContentLinks) => LongSection[]> = 
       subheading: "Pre-season ordering ensures camp-ready delivery.",
       paragraphs: [
         { lead: `Lightweight jersey orders placed before the summer calendar compresses into camp preparation arrive with adequate lead time for proper review and any corrections needed before distribution. Programs that order in May or early June consistently have better outcomes than programs ordering in July when the production timeline does not accommodate the two-to-three-week window needed for quality production and shipping.` },
-        { lead: `Programs ordering lightweight jerseys specifically for 7-on-7 tournament use should confirm tournament registration before placing the order so quantity and timing align with actual event needs rather than estimated participation.` },
+        { lead: `Programs ordering lightweight jerseys specifically for 7-on-7 tournament use should confirm tournament registration before placing the order so quantity and timing align with actual event needs rather than estimated participation.` },        {
+          lead: `Camps that hand out plain tops and let each team add its own marks later often order`,
+          link: { href: "/blank-football-jerseys/", label: "blank football jerseys in team colors" },
+          tail: `alongside the lightweight build, so both arrive in the same window.`,
+        },
       ],
     },
     {
@@ -4467,8 +4493,10 @@ export function buildProductSchema(product: Product) {
     sku: product.slug.toUpperCase(),
     category: product.name,
     material: product.material,
+    // PeopleAudience: Google's Merchant listings report flags the plain
+    // Audience type as "Invalid object type for field audience".
     audience: {
-      "@type": "Audience",
+      "@type": "PeopleAudience",
       geographicArea: "Texas",
     },
     offers: {
