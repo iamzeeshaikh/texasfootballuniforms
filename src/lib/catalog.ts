@@ -4316,7 +4316,9 @@ export function packPrice(product: Pick<Product, "fromPrice" | "moq">) {
 export function getPriceFacts(product: Pick<Product, "fromPrice" | "priceUnit" | "moq" | "turnaround">) {
   return [
     fromPriceLabel(product),
-    `Minimum ${product.moq} per design: ${formatPrice(packPrice(product))}`,
+    // Per-unit only on the page (owner 2026-11-02: no pack totals shown);
+    // the Offer and the feed still carry packPrice with eligibleQuantity.
+    `Minimum ${product.moq} per design`,
     turnaroundLabel(product),
     "Free mockup in 24 hours",
   ];
@@ -4473,9 +4475,9 @@ export function buildProductSchema(product: Product) {
       "@type": "Offer",
       url,
       priceCurrency: "USD",
-      // The minimum order, priced (packPrice): printed in the on-page fact
-      // strip and listed in /merchant-feed.xml with g:multipack, so the page,
-      // the schema and the Merchant listing all quote the same number.
+      // The minimum order, priced (packPrice), listed in /merchant-feed.xml
+      // with g:multipack. The page shows only the per-unit starting price
+      // (owner 2026-11-02); eligibleQuantity carries the pack size.
       price: packPrice(product).toFixed(2),
       priceValidUntil: priceValidUntil(),
       eligibleQuantity: {

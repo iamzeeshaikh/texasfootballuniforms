@@ -105,17 +105,16 @@ export function AddToCart({ product }: { product: CartProduct }) {
           <div>
             <h2 className="text-2xl text-[var(--color-navy)] sm:text-3xl">Order this uniform</h2>
             <p className="text-[13px] text-[var(--color-navy-soft)]">
-              {formatMoney(product.fromPrice)} per {product.priceUnit} · minimum {product.minimum} ·{" "}
+              Minimum {product.minimum} · {" "}
               {product.sizesLabel.toLowerCase()} · free shipping
             </p>
           </div>
         </div>
         <div className="text-right">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--color-navy-soft)]">
-            Estimated total
-          </p>
-          <p className="font-display text-3xl leading-none text-[var(--color-navy)]">
-            {formatMoney(subtotal)}
+          {/* Per-unit starting price only — no pack or running total in the
+              order box (owner, 2026-11-02). The cart still totals the order. */}
+          <p className="text-lg font-bold leading-tight text-[var(--color-navy)] sm:text-xl">
+            Starting from {formatMoney(product.fromPrice)} per {product.priceUnit}
           </p>
         </div>
       </div>
