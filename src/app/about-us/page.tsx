@@ -39,7 +39,7 @@ const orderSteps = [
     text: "Roster count, team colors, the garments you want and the date you need them on the field. Artwork helps but is not required — a photo of last year's jersey is enough to work from.",
   },
   {
-    title: "We send a written quote and a free mockup",
+    title: "We send your quote and a free mockup",
     text: "Normally within 24 hours. The quote prices your actual roster; the mockup shows your colors, numbers and logo placement on the garment you picked. Neither costs anything.",
   },
   {
@@ -156,7 +156,7 @@ export default function AboutUsPage() {
                 asks for a size breakdown rather than a size. You pay online, but not on this
                 website: there is one method and no choice to make — a PayPal invoice we email
                 once you have approved your design proof, payable through PayPal. If you
-                would rather have a written quote in front of you first, that path has not gone
+                would rather have a quote in front of you first, that path has not gone
                 anywhere.
               </p>
               <div className="mt-8 rounded-[24px] border border-[var(--color-border)] bg-white p-6">
@@ -255,7 +255,7 @@ export default function AboutUsPage() {
               <p className="mt-5">
                 The starting price published on every product page is the price at that
                 ten-piece minimum, which is the highest tier there is. Larger rosters pay less
-                per piece, and the written quote is where that lands for your actual numbers.
+                per piece, and your quote is where that lands for your actual numbers.
               </p>
             </article>
 

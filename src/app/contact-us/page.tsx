@@ -12,7 +12,7 @@ import { createMetadata } from "@/lib/seo";
 export const metadata: Metadata = createMetadata({
   title: "Contact Texas Football Uniforms | Free Quote in 24 Hours",
   description:
-    "Call (213) 449-3746, WhatsApp, email or send the quote form. Free mockup in 24 hours, minimum 10 per design, written reply within one business day.",
+    "Call (213) 449-3746, WhatsApp, email or send the quote form. Free mockup in 24 hours, minimum 10 per design, reply within one business day.",
   path: "/contact-us/",
 });
 
@@ -46,7 +46,7 @@ const channels = [
     label: "Email",
     value: company.email,
     href: `mailto:${company.email}`,
-    note: "Use this when you already have artwork files, a size sheet or a district purchase process that needs everything in writing.",
+    note: "Use this when you already have artwork files, a size sheet or a district purchase process that needs every detail on record.",
     external: false,
   },
 ];
@@ -139,7 +139,7 @@ export default function ContactUsPage() {
                   PayPal invoice we email once you approve your design proof — but plenty of
                   programs would rather talk first, and this is where that starts. Tell us the roster count, your colors
                   and the date you need the uniforms on the field, and the reply comes back
-                  with a written quote and a free design mockup — normally within 24 hours,
+                  with your quote and a free design mockup — normally within 24 hours,
                   and always within one business day.
                 </p>
 

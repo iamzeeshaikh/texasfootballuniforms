@@ -223,13 +223,13 @@ const homeFaqs: {
   {
     question: "How do we order custom football uniforms?",
     answer:
-      "Two ways, and both end with a free mockup. Order on the site: pick the design, set the roster count, split it across sizes and check out — payment is the PayPal invoice we email after proof approval, so no card is asked for on the site. Or send your roster count, colors and date and we reply with a written quote and a free mockup, normally within 24 hours. Either way you approve the proof before production runs, and shipping is free.",
+      "Two ways, and both end with a free mockup. Order on the site: pick the design, set the roster count, split it across sizes and check out — payment is the PayPal invoice we email after proof approval, so no card is asked for on the site. Or send your roster count, colors and date and we reply with your quote and a free mockup, normally within 24 hours. Either way you approve the proof before production runs, and shipping is free.",
     body: (
       <>
         Two ways, and both end with a free mockup. Order on the site: pick the design, set
         the roster count, split it across sizes and check out — payment is the PayPal
         invoice we email after proof approval, so no card is asked for here. Or send your roster count, colors and date and we
-        reply with a written quote and a free mockup, normally within 24 hours. Either way
+        reply with your quote and a free mockup, normally within 24 hours. Either way
         you approve the proof before production runs, and you can build the spec yourself in{" "}
         <Link href="/design-your-uniform/" className="font-semibold text-[var(--color-red)]">
           the online uniform designer

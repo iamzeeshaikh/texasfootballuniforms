@@ -32,7 +32,7 @@ const steps = [
   {
     icon: Send,
     title: "Send the specification",
-    text: "One tap sends what you picked, with your artwork attached if you have it. We reply with a written quote within one business day.",
+    text: "One tap sends what you picked, with your artwork attached if you have it. We reply with your quote within one business day.",
   },
   {
     icon: Rocket,
@@ -45,7 +45,7 @@ const faqs = [
   {
     question: "Is the price in the uniform designer the real price?",
     answer:
-      "Yes. Each garment card carries the same published starting price as its product page, quoted per piece at our 10-piece minimum — the smallest order we produce and therefore the highest per-piece tier. A larger roster pays less per piece, and stitched decoration or a heavier fabric is priced in your written quote. No payment is taken on this site: orders are settled against a PayPal invoice we email after you approve your design proof, payable through PayPal.",
+      "Yes. Each garment card carries the same published starting price as its product page, quoted per piece at our 10-piece minimum — the smallest order we produce and therefore the highest per-piece tier. A larger roster pays less per piece, and stitched decoration or a heavier fabric is priced in your quote. No payment is taken on this site: orders are settled against a PayPal invoice we email after you approve your design proof, payable through PayPal.",
   },
   {
     question: "What is the minimum order?",
@@ -223,7 +223,7 @@ export default function DesignYourUniformPage() {
             Prices are in USD, per piece, before shipping and tax, at the{" "}
             {options.minimumPieces}-piece minimum. Larger rosters pay less per piece. Fabric
             upgrades and stitched decoration — tackle twill, embroidery, sewn nameplates — are
-            priced in your written quote rather than guessed at here.
+            priced in your quote rather than guessed at here.
           </p>
         </section>
 

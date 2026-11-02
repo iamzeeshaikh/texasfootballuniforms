@@ -117,7 +117,7 @@ export default function BlogIndexPage() {
               Done reading? Send us the roster count and the date.
             </p>
             <p className="mt-2 text-sm text-white/70">
-              Written quote and a free mockup back within one business day.
+              Your quote and a free mockup back within one business day.
             </p>
             <Link
               href="/contact-us/#quote-form"

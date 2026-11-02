@@ -188,7 +188,7 @@ export const moneyPages: Record<string, MoneyPage> = {
         paragraphs: [
           "Sublimated jerseys start at $32.99 per jersey at our 10-piece minimum, and that price includes the full design — numbers front and back, sleeve numbers, player names and your logo. There is no artwork fee and no per-color charge, because there are no screens to make.",
           "The number drops as the roster grows. Design setup happens once; spreading it across 40 jerseys instead of 10 is where the volume saving comes from. A full sublimated uniform, jersey and pants together, starts at $55.99 per set on the same basis.",
-          "Nothing is charged before you approve a mockup. Send your colors, logo and roster count and you get a free digital mockup within 24 hours with a written price against it.",
+          "Nothing is charged before you approve a mockup. Send your colors, logo and roster count and you get a free digital mockup within 24 hours with a price against it.",
         ],
       },
     ],

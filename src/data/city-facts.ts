@@ -1052,7 +1052,7 @@ export const cityFacts: Record<string, CityFacts> = {
       "Laredo's 6A schools that held spring training open conditioning on August 10 and scrimmage from August 20, and with district travel measured in hours rather than minutes, a set that arrives mid-August is already behind the team's first bus ride.",
     deliveryDays: "Laredo is roughly 430 to 450 miles from our DFW production and around 320 to 350 from Houston — a two-day freight leg.",
     deliveryDetail:
-      "Laredo is a long haul from either production corridor, so we treat it the way we treat El Paso: size breakdown confirmed in writing, extras built into the run, and dispatch confirmed rather than estimated. Nothing about the garment changes for the border; the planning around it does.",
+      "Laredo is a long haul from either production corridor, so we treat it the way we treat El Paso: size breakdown confirmed by email, extras built into the run, and dispatch confirmed rather than estimated. Nothing about the garment changes for the border; the planning around it does.",
     orderIntro:
       "A Laredo order is shaped by two facts — four 6A rosters in one district, and a two-day freight leg that makes a reorder expensive in time rather than money.",
     orderStory: [

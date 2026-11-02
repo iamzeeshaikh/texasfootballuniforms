@@ -35,7 +35,7 @@ export default function CheckoutPage() {
               href="/contact-us/#quote-form"
               className="font-semibold text-[var(--color-red)] underline decoration-[var(--color-gold)] underline-offset-4"
             >
-              Ask for a written quote
+              Ask for a quote
             </Link>{" "}
             — placing an order here does not replace that, it just skips the wait.
           </p>

@@ -30,7 +30,7 @@ export default function CartPage() {
             and shipping is free. You pay online, against a PayPal invoice we email once you approve your design proof.
           </p>
           <p className="mt-4 max-w-3xl text-sm">
-            Prefer a written price first?{" "}
+            Prefer a quote first?{" "}
             <Link
               href="/contact-us/#quote-form"
               className="font-semibold text-[var(--color-red)] underline decoration-[var(--color-gold)] underline-offset-4"

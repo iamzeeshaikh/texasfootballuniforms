@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 const steps = [
   "We review your roster size, colors and design direction.",
-  "You get a written price with fabric and decoration options.",
+  "You get a price with fabric and decoration options.",
   "We send a free digital mockup before anything is cut or printed.",
 ];
 

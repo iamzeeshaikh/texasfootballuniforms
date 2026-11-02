@@ -124,7 +124,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
             {/* Ordering sits directly under the hero, ahead of the quote form
                 and the long copy. The quote form is still below it: a coach who
-                wants a written price first has lost nothing. */}
+                wants a quote first has lost nothing. */}
             {cartProduct ? <AddToCart product={cartProduct} /> : null}
 
             <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
