@@ -1,12 +1,15 @@
-import { getAllProducts, moqCount, packPrice } from "@/lib/catalog";
+import { getAllProducts } from "@/lib/catalog";
 import { company, SITE_URL } from "@/lib/site";
 
 /**
  * Google Merchant feed, built from the same catalog the product pages, their
- * Product schema, the cart and /api/order read. One item per product, listed
- * at its minimum order (g:multipack) for packPrice(), the number the page's
- * fact strip and Offer schema print. Free shipping anywhere in the US; 1 to 2
- * weeks of production (5 to 10 business days), then 2 to 5 in transit.
+ * Product schema, the cart and /api/order read. One item per product at its
+ * per-unit starting price (fromPrice), the same "From $X per jersey" number
+ * the page and its Offer schema print (owner 2026-11-05: per-unit, never the
+ * pack total). No g:multipack: with one, Google would read the unit price as
+ * the price of the whole minimum order; the minimum stays in the description.
+ * Free shipping anywhere in the US; 1 to 2 weeks of production (5 to 10
+ * business days), then 2 to 5 in transit.
  */
 export const dynamic = "force-static";
 
@@ -17,12 +20,11 @@ export function GET() {
   const items = getAllProducts()
     .filter((p) => p.images.length)
     .map((p) => {
-      const n = moqCount(p);
       const imgs = p.images.slice(0, 6).map((i) => encodeURI(`${SITE_URL}${i}`));
       return `  <item>
     <g:id>TFU-${x(p.slug)}</g:id>
-    <title>${x(`${p.name} - Custom, Set of ${n}`)}</title>
-    <description>${x(`${p.shortDescription} Sold as the minimum order of ${p.moq}, custom made with your team's names, numbers and logos after you approve a free design mockup. Paid by PayPal invoice.`)}</description>
+    <title>${x(`${p.name} - Custom`)}</title>
+    <description>${x(`${p.shortDescription} Priced per ${p.priceUnit}, minimum order ${p.moq}, custom made with your team's names, numbers and logos after you approve a free design mockup. Paid by PayPal invoice.`)}</description>
     <link>${SITE_URL}/${x(p.slug)}/</link>
     <g:image_link>${x(imgs[0])}</g:image_link>${imgs
       .slice(1)
@@ -30,8 +32,7 @@ export function GET() {
       .join("")}
     <g:availability>in_stock</g:availability>
     <g:condition>new</g:condition>
-    <g:price>${packPrice(p).toFixed(2)} USD</g:price>
-    <g:multipack>${n}</g:multipack>
+    <g:price>${p.fromPrice.toFixed(2)} USD</g:price>
     <g:brand>${x(company.name)}</g:brand>
     <g:identifier_exists>no</g:identifier_exists>
     <g:mpn>${x(p.slug.toUpperCase())}</g:mpn>

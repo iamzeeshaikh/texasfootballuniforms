@@ -4330,10 +4330,9 @@ export const rushOrders = {
  */
 /**
  * The smallest order the site takes, priced: the minimum quantity times the
- * per-piece price, which is exactly what the cart charges for it. This is the
- * price the Product Offer and the Merchant feed list (owner 2026-10-27: a
- * listing price must be one a buyer can actually pay), so it is printed in the
- * fact strip as well.
+ * per-piece price, which is exactly what the cart charges for it. It is a
+ * cart/checkout total only: since 2026-11-05 the Product Offer and the
+ * Merchant feed list `fromPrice` (per unit), the number the page shows.
  */
 export function packPrice(product: Pick<Product, "fromPrice" | "moq">) {
   return Math.round(moqCount(product) * product.fromPrice * 100) / 100;
@@ -4343,7 +4342,7 @@ export function getPriceFacts(product: Pick<Product, "fromPrice" | "priceUnit" |
   return [
     fromPriceLabel(product),
     // Per-unit only on the page (owner 2026-11-02: no pack totals shown);
-    // the Offer and the feed still carry packPrice with eligibleQuantity.
+    // the Offer and the feed carry the same per-unit price (owner 2026-11-05).
     `Minimum ${product.moq} per design`,
     turnaroundLabel(product),
     "Free mockup in 24 hours",
@@ -4503,14 +4502,16 @@ export function buildProductSchema(product: Product) {
       "@type": "Offer",
       url,
       priceCurrency: "USD",
-      // The minimum order, priced (packPrice), listed in /merchant-feed.xml
-      // with g:multipack. The page shows only the per-unit starting price
-      // (owner 2026-11-02); eligibleQuantity carries the pack size.
-      price: packPrice(product).toFixed(2),
+      // The per-unit starting price, the same "From $X per jersey" number the
+      // fact strip and the order box print and the price /merchant-feed.xml
+      // lists (owner 2026-11-05: feed + schema carry the per-unit price, not
+      // the pack). The minimum order rides along as eligibleQuantity.minValue
+      // so the number is never read as the price of ten.
+      price: product.fromPrice.toFixed(2),
       priceValidUntil: priceValidUntil(),
       eligibleQuantity: {
         "@type": "QuantitativeValue",
-        value: moqCount(product),
+        minValue: moqCount(product),
         unitText: product.priceUnit,
       },
       availability: "https://schema.org/InStock",
