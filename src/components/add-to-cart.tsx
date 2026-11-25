@@ -6,6 +6,7 @@ import { ShoppingCart } from "lucide-react";
 
 import { QuantityStepper, SizeGrid } from "@/components/size-picker";
 import { useCart } from "@/components/cart-provider";
+import { TrustSeals } from "@/components/trust-seals";
 import {
   type CartProduct,
   type SizeBreakdown,
@@ -228,6 +229,9 @@ export function AddToCart({ product }: { product: CartProduct }) {
           </span>
         )}
       </p>
+      <div className="mt-4">
+        <TrustSeals />
+      </div>
     </form>
   );
 }

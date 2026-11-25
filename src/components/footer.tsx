@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { categoryGroups, getCategorySlug, getProductBySlug } from "@/lib/catalog";
 import { company } from "@/lib/site";
+import { TrustSeals } from "@/components/trust-seals";
 
 /**
  * Chosen rather than sliced off the front of the catalog. The 7v7 and flag
@@ -120,6 +121,9 @@ export function Footer() {
             ))}
           </div>
         </div>
+      </div>
+      <div className="mx-auto max-w-7xl border-t border-white/10 px-4 py-8 sm:px-6 lg:px-8">
+        <TrustSeals tone="dark" />
       </div>
     </footer>
   );

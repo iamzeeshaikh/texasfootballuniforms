@@ -298,7 +298,7 @@ export function CityLocation({ loc }: { loc: LocationCity }) {
                 </div>
                 <div className="p-4">
                   <h3 className="font-display text-lg uppercase text-[var(--color-gold)]">{p.name}</h3>
-                  <p className="mt-1 text-sm text-white/75">From ${p.fromPrice.toFixed(2)} {p.priceUnit}</p>
+                  <p className="mt-1 text-sm text-white/75">Starting from ${p.fromPrice.toFixed(2)} per {p.priceUnit}</p>
                   <span className="mt-2 inline-block text-sm font-semibold text-white">View {p.name} →</span>
                 </div>
               </Link>

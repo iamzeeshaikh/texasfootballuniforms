@@ -26,6 +26,7 @@ import {
   getLongSections,
   getProductBySlug,
   getRelatedProductsBySlug,
+  fromPriceLabel,
 } from "@/lib/catalog";
 import { getGuidesForProduct } from "@/data/blogPosts";
 import { designAddOnForProduct, designGarmentForProduct, getDesignOptions } from "@/lib/design-tool";
@@ -160,7 +161,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 `Free digital mockup within 24 hours of your request`,
                 `${product.turnaround.charAt(0).toUpperCase()}${product.turnaround.slice(1)}`,
                 "Roster personalization built into production, not added after",
-                "Texas-focused delivery planned around your season",
+                "Free shipping anywhere in the US, usually 2 to 5 business days after dispatch",
               ].map((item) => (
                 <div key={item} className="flex gap-3">
                   <CheckCircle2 className="mt-1 h-5 w-5 shrink-0 text-[var(--color-red)]" />
@@ -321,6 +322,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 <div className="p-5">
                   <h3 className="text-2xl text-[var(--color-navy)]">{item.name}</h3>
                   <p className="mt-3">{item.shortDescription.slice(0, 120)}...</p>
+                  <p className="mt-3 text-sm font-semibold text-[var(--color-navy)]">{fromPriceLabel(item)}</p>
                 </div>
               </Link>
             ))}

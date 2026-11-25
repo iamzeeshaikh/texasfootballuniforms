@@ -60,7 +60,7 @@ const faqs = [
   {
     question: "How long does production take?",
     answer:
-      "one to two weeks after you approve the artwork, with delivery across Texas. Tell us your first game or media day date in the form and we plan the run backwards from it.",
+      "one to two weeks after you approve the artwork, then free shipping anywhere in the US, usually 2 to 5 business days. Tell us your first game or media day date in the form and we plan the run backwards from it.",
   },
   {
     question: "Can you match our school colors exactly?",
@@ -128,7 +128,7 @@ export default function DesignYourUniformPage() {
             Build your team&rsquo;s uniform on screen from our own product photography — garment,
             team colors, decoration, fabric, fit and roster — and watch the price update as you go.
             Minimum 10 per design, free mockup within 24 hours, production in 1 to 2 weeks after
-            artwork approval across Texas.
+            artwork approval and free shipping anywhere in the US.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a

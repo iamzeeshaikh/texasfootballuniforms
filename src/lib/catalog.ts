@@ -3393,7 +3393,7 @@ export function getCategorySpecs(category: CategoryPage) {
       ["Design support", "Free layout guidance for colors, names, number hierarchy, and logo placement"],
       ["Order type", "Single-style team runs, player-specific roster orders, and repeat add-on orders"],
       ["Turnaround", "Usually 1 to 2 weeks after you approve the design"],
-      ["Shipping coverage", "Delivered across Texas for school, club, and event programs"],
+      ["Shipping", "Free anywhere in the US, usually 2 to 5 business days after dispatch"],
     ],
     Uniforms: [
       ["Fabric options", "220gsm game-weight polyester, stretch mesh, and ventilated panel builds"],
@@ -3402,7 +3402,7 @@ export function getCategorySpecs(category: CategoryPage) {
       ["Design support", "Uniform layout help for numbers, trim, shoulder details, and team identity systems"],
       ["Order type", "Full roster sets, school-issued team programs, and seasonal replacement runs"],
       ["Turnaround", "Usually 1 to 2 weeks after you approve the design"],
-      ["Shipping coverage", "Texas-wide delivery coordination for schools, clubs, and camps"],
+      ["Shipping", "Free to schools, clubs and camps anywhere in the US, usually 2 to 5 business days after dispatch"],
     ],
     "Practice Gear": [
       ["Fabric options", "Breathable mesh, compression blends, grip materials, and knit accessory fabrics"],
@@ -3411,7 +3411,7 @@ export function getCategorySpecs(category: CategoryPage) {
       ["Design support", "Guidance for matching practice items to your program’s primary team identity"],
       ["Order type", "Training packs, coach-issued gear runs, and roster-sized repeat orders"],
       ["Turnaround", "Usually 1 to 2 weeks after approval"],
-      ["Shipping coverage", "Delivery support for football programs across Texas"],
+      ["Shipping", "Free anywhere in the US, usually 2 to 5 business days after dispatch"],
     ],
     "Team Packages": [
       ["Fabric options", "Game-weight performance polyester with coordinated matching fabric programs"],
@@ -3420,7 +3420,7 @@ export function getCategorySpecs(category: CategoryPage) {
       ["Design support", "Program-level planning for uniforms, supporting pieces, and roster consistency"],
       ["Order type", "Complete roster packages and multi-item team ordering"],
       ["Turnaround", "Usually 1 to 2 weeks after final package approval"],
-      ["Shipping coverage", "Texas delivery scheduling for team, school, and club orders"],
+      ["Shipping", "Free on every package order anywhere in the US, usually 2 to 5 business days after dispatch"],
     ],
     "Team Apparel": [
       ["Fabric options", "Fleece, tricot, softshell, and performance knit apparel options"],
@@ -3429,7 +3429,7 @@ export function getCategorySpecs(category: CategoryPage) {
       ["Design support", "Sideline and travel gear planning that aligns with your on-field look"],
       ["Order type", "Staff apparel runs, team travel sets, and booster-supported add-on orders"],
       ["Turnaround", "Usually 1 to 2 weeks after final approval"],
-      ["Shipping coverage", "Delivered across Texas for programs needing full apparel coordination"],
+      ["Shipping", "Free anywhere in the US, usually 2 to 5 business days after dispatch"],
     ],
   };
 
@@ -3455,8 +3455,8 @@ export function getCategoryOrderSteps(category: CategoryPage) {
       text: "Once the design and roster information are locked, the order moves forward with cleaner production coordination.",
     },
     {
-      title: "Receive delivery in Texas",
-      text: "Finished apparel is prepared for Texas delivery with the goal of making season launch, reorders, and replacements easier to manage.",
+      title: "Receive your delivery",
+      text: "Shipping is free anywhere in the US and usually takes 2 to 5 business days after dispatch, with the run planned back from the date you need the gear on the field.",
     },
   ];
 }
@@ -4270,7 +4270,7 @@ export function formatPrice(value: number) {
 
 /** "From $32.99 per jersey" — the phrase that has to match Offer.price. */
 export function fromPriceLabel(product: Pick<Product, "fromPrice" | "priceUnit">) {
-  return `From ${formatPrice(product.fromPrice)} per ${product.priceUnit}`;
+  return `Starting from ${formatPrice(product.fromPrice)} per ${product.priceUnit}`;
 }
 
 /**

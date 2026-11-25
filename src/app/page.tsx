@@ -23,7 +23,7 @@ import { ImageCarousel } from "@/components/image-carousel";
 import { QuoteForm } from "@/components/quote-form";
 import { DesignYourUniform } from "@/components/design-your-uniform";
 import { getDesignOptions } from "@/lib/design-tool";
-import { getAllProducts, rushOrders } from "@/lib/catalog";
+import { fromPriceLabel, getAllProducts, rushOrders } from "@/lib/catalog";
 import { company } from "@/lib/site";
 
 const whyChooseUs = [
@@ -52,7 +52,7 @@ const whyChooseUs = [
 const conversionStrip = [
   { icon: BrushCleaning, text: "Free Mockup in 24 Hours" },
   { icon: BadgeCheck, text: "Bulk Discounts Available" },
-  { icon: Truck, text: "Delivery Across Texas" },
+  { icon: Truck, text: "Free US Shipping" },
   { icon: Sparkles, text: "Premium Fabric Quality" },
 ];
 
@@ -422,6 +422,7 @@ export default function HomePage() {
                   </p>
                   <h3 className="mt-3 text-3xl text-[var(--color-navy)]">{product.name}</h3>
                   <p className="mt-3">{product.shortDescription.slice(0, 165)}...</p>
+                  <p className="mt-3 text-sm font-semibold text-[var(--color-navy)]">{fromPriceLabel(product)}</p>
                 </div>
               </Link>
             ))}
