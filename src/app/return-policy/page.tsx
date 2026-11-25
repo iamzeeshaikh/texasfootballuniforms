@@ -35,7 +35,7 @@ export const metadata: Metadata = createMetadata({
  * The one number this site had not published before is the 5 to 10 business days
  * a refund takes to process, which is Florida's published figure.
  */
-const LAST_UPDATED = "September 28, 2026";
+const LAST_UPDATED = "November 25, 2026";
 
 /** The four things a coach needs off this page in ten seconds. */
 const summary = [
@@ -145,7 +145,7 @@ const claimSteps = [
   },
   {
     title: "We review it against your approved proof",
-    text: "We compare what arrived with the artwork you signed off and with the size sheet you submitted. You get a written answer within one business day, and we will ask for more photos if the first set is not conclusive.",
+    text: "We compare what arrived with the artwork you signed off and with the size sheet you submitted. You get our answer within one business day, and we will ask for more photos if the first set is not conclusive.",
   },
   {
     title: "The remedy is applied",
@@ -289,13 +289,14 @@ export default function ReturnPolicyPage() {
           </div>
           <h1 className="mt-5 text-4xl text-[var(--color-navy)] sm:text-6xl">Return Policy</h1>
           <p className="mt-4 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--color-navy-soft)]">
-            Last updated {LAST_UPDATED} · Applies to orders shipped within the United States
+            Last updated {LAST_UPDATED} · Applies to orders shipped within the United States · Defective or incorrect items only
           </p>
           <p className="mt-6 text-lg">
             Everything we make is cut and printed for one program — your colors, your names, your
             numbers, your size run. There is no shelf it can go back on, so this is not a store
             return policy. It is two promises instead: you decide at the proof, and anything we get
-            wrong is on us.
+            wrong is on us. We take back defective or incorrect items only, and only on orders
+            delivered inside the United States, which is the only country we ship to.
           </p>
           <p className="mt-4">
             Read it before you approve a mockup. Approving the proof is the point where the design
@@ -335,7 +336,7 @@ export default function ReturnPolicyPage() {
           </p>
           <ul className="mt-6 space-y-3">
             {[
-              "Nothing is printed before you approve a proof in writing.",
+              "Nothing is printed before you approve the proof.",
               "Nothing is invoiced before you approve a proof either, so canceling before that stage costs nothing.",
               "After approval, the names, numbers, colors and size breakdown are locked.",
               "A production error, a defect or transit damage is ours to fix, whatever stage we are at.",

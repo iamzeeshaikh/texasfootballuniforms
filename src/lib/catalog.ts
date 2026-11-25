@@ -4651,7 +4651,7 @@ export function buildOrganizationSchema() {
     image: encodeURI(`${SITE_URL}/assets/football team kits/1.jpg`),
     address: {
       "@type": "PostalAddress",
-      streetAddress: company.addressLines[0],
+      streetAddress: `${company.addressLines[0]}, ${company.addressLines[1]}`,
       addressLocality: company.city,
       addressRegion: company.state,
       postalCode: company.postalCode,
@@ -4688,7 +4688,7 @@ export function buildLocalBusinessSchema() {
     email: company.email,
     address: {
       "@type": "PostalAddress",
-      streetAddress: company.addressLines[0],
+      streetAddress: `${company.addressLines[0]}, ${company.addressLines[1]}`,
       addressLocality: company.city,
       addressRegion: company.state,
       postalCode: company.postalCode,

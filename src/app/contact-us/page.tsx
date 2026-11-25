@@ -81,7 +81,7 @@ export default function ContactUsPage() {
       telephone: company.phoneDisplay,
       address: {
         "@type": "PostalAddress",
-        streetAddress: company.addressLines[0],
+        streetAddress: `${company.addressLines[0]}, ${company.addressLines[1]}`,
         addressLocality: company.city,
         addressRegion: company.state,
         postalCode: company.postalCode,

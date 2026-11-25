@@ -76,6 +76,9 @@ export function Footer() {
             <Link href="/contact-us/" className="transition hover:text-[var(--color-gold)]">
               Contact Us
             </Link>
+            <Link href="/shipping-policy/" className="transition hover:text-[var(--color-gold)]">
+              Shipping Policy
+            </Link>
             <Link href="/return-policy/" className="transition hover:text-[var(--color-gold)]">
               Return Policy
             </Link>

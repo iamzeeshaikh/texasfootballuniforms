@@ -26,8 +26,15 @@ export default function CheckoutPage() {
           <p className="mt-5 max-w-3xl text-lg">
             One way to pay, and no card fields on this site. You approve your free design proof
             first, then we email you a PayPal invoice you pay through PayPal — so nothing
-            is charged before then. Shipping is free, and production runs 1 to 2 weeks after you
-            approve the design.
+            is charged before then. Shipping is free anywhere in the US, and production runs 1 to 2
+            weeks after you approve the design — see our{" "}
+            <Link
+              href="/shipping-policy/"
+              className="font-semibold text-[var(--color-red)] underline decoration-[var(--color-gold)] underline-offset-4"
+            >
+              shipping policy
+            </Link>{" "}
+            for delivery times.
           </p>
           <p className="mt-4 max-w-3xl text-sm">
             Would rather talk it through first?{" "}

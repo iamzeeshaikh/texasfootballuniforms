@@ -234,6 +234,13 @@ export default function AboutUsPage() {
                   </li>
                 ))}
               </ol>
+              <p className="mt-6">
+                Costs and delivery windows are set out in full in our{" "}
+                <Link href="/shipping-policy/" className="font-semibold text-[var(--color-red)]">
+                  free US shipping policy
+                </Link>
+                .
+              </p>
             </article>
 
             <article className="surface-card p-8 sm:p-10">
