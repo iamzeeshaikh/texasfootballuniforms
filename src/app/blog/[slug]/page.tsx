@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { Fragment } from "react";
 
 import { Breadcrumbs } from "@/components/breadcrumbs";
-import { blogPosts, getBlogPost } from "@/data/blogPosts";
+import { blogPosts, getBlogPost, DEFAULT_POST_IMAGE } from "@/data/blogPosts";
 import { getProductBySlug, fromPriceLabel, moqCount } from "@/lib/catalog";
 import { createMetadata } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
@@ -26,16 +26,25 @@ export async function generateMetadata({
     title: post.metaTitle,
     description: post.metaDescription,
     path: `/blog/${post.slug}/`,
+    images: [post.image ?? DEFAULT_POST_IMAGE],
   });
 }
 
-// Render inline [anchor](/path/) markdown links as internal links.
+// Render inline [anchor](/path/) markdown links as internal links, and
+// [anchor](https://...) as external links that open in a new tab.
 function renderRichText(text: string) {
   const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
   return parts.map((part, i) => {
     const m = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
     if (!m) return <Fragment key={i}>{part}</Fragment>;
     const [, label, href] = m;
+    if (/^https?:\/\//.test(href)) {
+      return (
+        <a key={i} href={href} target="_blank" rel="noopener" className="font-semibold text-red-700 underline underline-offset-2 hover:text-red-800">
+          {label}
+        </a>
+      );
+    }
     return (
       <Link key={i} href={href} className="font-semibold text-red-700 underline underline-offset-2 hover:text-red-800">
         {label}
@@ -71,6 +80,7 @@ export default async function BlogPostPage({
     description: post.metaDescription,
     datePublished: post.date,
     dateModified: post.dateModified,
+    image: `${SITE_URL}${encodeURI(post.image ?? DEFAULT_POST_IMAGE)}`,
     mainEntityOfPage: `${SITE_URL}/blog/${post.slug}/`,
     author: { "@type": "Organization", name: "Texas Football Uniforms" },
     publisher: {
@@ -143,7 +153,7 @@ export default async function BlogPostPage({
             </Link>
           )}
 
-          <div className="mt-10 space-y-10">
+          <div className="post-body mt-10 space-y-10">
             {post.sections.map((section) => (
               <section key={section.heading}>
                 <h2 className="text-2xl font-bold text-neutral-900">{section.heading}</h2>
@@ -161,6 +171,40 @@ export default async function BlogPostPage({
                       </li>
                     ))}
                   </ul>
+                )}
+                {section.steps && (
+                  <ol className="mt-4 space-y-3">
+                    {section.steps.map((step, i) => (
+                      <li key={i} className="flex gap-3 text-base leading-7 text-neutral-700">
+                        <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-red-600 text-sm font-semibold text-white">{i + 1}</span>
+                        <span>{renderRichText(step)}</span>
+                      </li>
+                    ))}
+                  </ol>
+                )}
+                {section.table && (
+                  <div className="mt-5 overflow-x-auto">
+                    <table className="w-full min-w-[30rem] border-collapse text-left text-sm">
+                      <thead>
+                        <tr className="border-b-2 border-neutral-900 text-neutral-900">
+                          {section.table.columns.map((c) => (
+                            <th key={c} className="py-2 pr-4 font-semibold">{c}</th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {section.table.rows.map((row, r) => (
+                          <tr key={r} className="border-b border-neutral-200 align-top text-neutral-700">
+                            {row.map((cell, c) => (
+                              <td key={c} className={c === 0 ? "py-2.5 pr-4 font-semibold text-neutral-900" : "py-2.5 pr-4"}>
+                                {renderRichText(cell)}
+                              </td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
                 )}
               </section>
             ))}

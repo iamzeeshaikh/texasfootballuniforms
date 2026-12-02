@@ -1,5 +1,7 @@
-// Blog posts for Texas Football Uniforms. Paragraphs may contain inline
-// [anchor](/path/) markdown links, rendered as internal links by the blog page.
+// Blog posts for Texas Football Uniforms. Paragraphs, bullets, steps and table
+// cells may contain inline [anchor](/path/) markdown links, rendered as internal
+// links by the blog page; an https:// target renders as an external link that
+// opens in a new tab with rel="noopener".
 // At most ONE internal link per section (the site owner's one-link-per-heading
 // rule). Product links use a trailing slash to match trailingSlash: true.
 
@@ -7,6 +9,10 @@ export type BlogSection = {
   heading: string;
   paragraphs: string[];
   bullets?: string[];
+  /** A real sequence, rendered as a numbered list after the bullets. */
+  steps?: string[];
+  /** Rendered after the steps. Keep it to 2-4 columns so it fits a phone. */
+  table?: { columns: string[]; rows: string[][] };
 };
 
 export type BlogPost = {
@@ -23,6 +29,12 @@ export type BlogPost = {
    */
   dateModified: string;
   readTime: string;
+  /**
+   * Featured image: a path to an existing product photo under public/assets,
+   * e.g. "/assets/football team kits/2.jpg". Feeds og:image and the BlogPosting
+   * schema. Posts without one fall back to the site's default share image.
+   */
+  image?: string;
   /**
    * The product page this guide is about, and the other pages it genuinely
    * discusses. Drives the "Related guides" block on the product pages and the
@@ -352,7 +364,148 @@ export const blogPosts: BlogPost[] = [
     ],
     related: ["how-to-design-custom-football-uniforms", "youth-high-school-and-college-football-uniforms-guide"],
   },
+  {
+    slug: "reversible-practice-jerseys-colors-numbers-sizing",
+    title: "Reversible Practice Jerseys: Colors, Numbers and Sizing",
+    metaTitle: "Reversible Practice Jerseys: How to Set Them Up Right",
+    metaDescription:
+      "How to set up reversible practice jerseys for football: picking two colors that read at speed, numbering both sides, sizing over pads and daily care.",
+    excerpt:
+      "A reversible practice jersey only saves time if the colors, numbers and sizes are planned for the way your practice actually runs. Here is how to spec them.",
+    badge: "Practice Gear",
+    date: "2026-12-02",
+    dateModified: "2026-12-02",
+    readTime: "8 min read",
+    image: "/assets/reversible football jerseys/1.jpg",
+    primaryProduct: "reversible-football-jerseys",
+    alsoCovers: ["football-practice-jerseys", "custom-number-football-jerseys", "7-on-7-football-uniforms"],
+    intro:
+      "Reversible practice jerseys look simple: two colors, one garment, flip it and you have a new unit. The programs that get the most out of them make a handful of decisions before ordering, and the ones that skip those decisions end up with jerseys that blur together at scrimmage speed or fit badly over pads.",
+    sections: [
+      {
+        heading: "Why reversible jerseys go wrong at practice",
+        paragraphs: [
+          "You bought reversibles so team periods would move faster. Instead, the scout defense and the second-team offense look alike from the press box, two kids show up wearing number 22 on the same side, and the jerseys that fit over T-shirts in early August will not pull over shoulder pads a week later.",
+          "None of that is a fabric problem. It comes from choices made at the order stage: which two colors, how the numbers work across both faces, what size to buy for a jersey that has to go over pads, and how the staff hands them out. This article walks through each one so your first order works the way you pictured it.",
+          "If you are still deciding between reversibles and a standard set of single-color [custom football practice jerseys](/football-practice-jerseys/), the comparison table further down lays out what each option does well.",
+        ],
+      },
+      {
+        heading: "Picking two colors that separate at scrimmage speed",
+        paragraphs: [
+          "The single most important call is the color pair. What matters is contrast in lightness, not just a difference in hue. A dark side and a light side will separate on film, under a cloudy sky and at the far end of the field. Two mid-tone colors, such as a royal blue and a Kelly green, can look different on a mockup and nearly identical at 40 yards.",
+          "Color vision is the second test. The [National Eye Institute](https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/color-blindness) notes that about 1 in 12 men have some color vision deficiency, and the most common type makes red and green hard to tell apart. On a full roster plus staff, you should assume someone on your field is in that group. Red against green is the pairing to avoid first.",
+          "One more practical point: if one side is your school color, make the other side a color your opponents tend to wear, or simply white or black. A scout team in a look that resembles Friday night's opponent helps players lock in on the picture they will see.",
+        ],
+        bullets: [
+          "Strong pairs: navy and white, black and gold, maroon and white, black and orange.",
+          "Weak pairs: red and green, royal and purple, orange and red, two shades of the same blue.",
+          "Test it: put the two colors side by side on a phone screen, switch the screen to grayscale, and check that they still look different.",
+          "Keep trim simple on both faces so the base color does the work from a distance.",
+        ],
+      },
+      {
+        heading: "Numbers, names and logos on both faces",
+        paragraphs: [
+          "Most programs print the same number on both sides of a player's jersey, front and back. That way a coach grading film can identify a player no matter which side was out, and the equipment manager only has one number per jersey to track. Sublimation prints each face separately, so the second side costs you nothing in legibility as long as the number color contrasts with that side's base color.",
+          "That last part trips people up. A white number reads well on the navy side, but white on the white side disappears, so the light face needs its own number color, usually the dark color from the opposite side. Settle this in the artwork stage, and look at both faces of the mockup with the same care.",
+          "Names are optional on practice gear. Many staffs skip them on reversibles because the jerseys move between players as the roster changes. If you do assign every jersey to a player, use the same font and digit size as your [custom number football jerseys](/custom-number-football-jerseys/) for games, so the practice look matches what players and coaches see on film from Friday.",
+        ],
+      },
+      {
+        heading: "Sizing a reversible jersey over shoulder pads",
+        paragraphs: [
+          "A reversible is a double-layer garment, so it has less give than a single-layer mesh practice top. The jersey that fits a lineman over a T-shirt can be a fight to get over shoulder pads. Size for the heaviest thing the player will wear under it, which for most of the season is shoulder pads.",
+          "Texas practice adds a wrinkle. Under the UIL acclimatization schedule, players spend the first days in T-shirts, shorts and helmets before pads go on, and hot afternoons can push practice back down to lighter gear. A jersey sized over pads will hang loose on those days, and that is the better problem to have. A loose jersey is still usable. A tight one stays in the bag.",
+          "Measure across the chest with pads on for a sample of players at each position group, then compare those numbers against the [football uniform size chart](/size-chart/) before you fill in the roster sheet. Linemen and linebackers with bigger pads usually move up one size from their everyday shirt; skill players in low-profile pads often stay at their normal size.",
+        ],
+        table: {
+          columns: ["Position group", "Pads under the jersey", "Typical sizing approach"],
+          rows: [
+            ["Offensive and defensive line", "Bulky pads with wide caps", "Measure over pads; usually one size up from the T-shirt size"],
+            ["Linebackers, tight ends, fullbacks", "Mid-profile pads", "Measure over pads; size up if the chest is tight"],
+            ["Quarterbacks, receivers, defensive backs", "Low-profile skill pads", "Often the everyday shirt size; confirm over pads"],
+            ["Specialists and scout-team spares", "Varies by player", "Keep a few larger sizes for whoever needs them"],
+          ],
+        },
+      },
+      {
+        heading: "Heat, double layers and Texas practice rules",
+        paragraphs: [
+          "Two layers of polyester hold a little more heat than one layer of open mesh. That does not rule reversibles out in a Texas August, but it does change how you use them. Many staffs keep reversibles for team periods and scrimmage work and let players go without a top layer during individual drills, conditioning and walkthroughs.",
+          "The state also limits what players wear in the heat. The [UIL fall football practice regulations](https://www.uiltexas.org/football/page/fall-football-practice-regulations) set helmets-only days at the start of the acclimatization period, and the UIL heat plan ties practice length and equipment to wet bulb globe temperature readings, cutting gear down as the reading climbs. Rules like these change, so check the current version with your athletic director or athletic trainer before planning a practice around a full jersey-and-pads look.",
+          "For youth leagues and summer 7-on-7, which run under their own league rules, the same logic applies. Ask what the league requires players to wear, and plan the reversible as the layer that comes on for competitive periods rather than something players wear for three straight hours.",
+        ],
+      },
+      {
+        heading: "Reversibles compared with pinnies and two practice sets",
+        paragraphs: [
+          "Reversibles are not the only way to split a practice field. Here is how they stack up against the two common alternatives, so you can pick the right tool for your program, or combine them. If your offseason is mostly 7-on-7, take a look at dedicated [7-on-7 football uniforms](/7-on-7-football-uniforms/) as well, since tournament play often calls for a lighter game look.",
+        ],
+        table: {
+          columns: ["Option", "How units are marked", "Numbers", "Best fit"],
+          rows: [
+            ["Reversible jersey", "Flip the jersey to the other color", "Same number printed on both faces", "Daily team periods, scout teams, 7-on-7 practice"],
+            ["Mesh pinnie or scrimmage vest", "Pull a vest over the practice top", "Usually none, or a large generic number", "Quick drills, camps, mixed groups"],
+            ["Two sets of practice jerseys", "Each player owns one color", "Number on each set", "Programs with fixed offense and defense rosters"],
+          ],
+        },
+      },
+      {
+        heading: "Setting up the side system before the first practice",
+        paragraphs: [
+          "Reversibles only save time if every player knows which side to show without asking. That means writing the convention down and running it the same way every day. Here is the sequence that works for most staffs, from order to first team period.",
+        ],
+        steps: [
+          "Count your roster, then add the scout-team players and a handful of spares for new arrivals and torn jerseys.",
+          "Pick the color pair and decide which side is offense and which is defense, or which side is starters and which is scout.",
+          "Assign a number to every jersey and keep it the same on both faces.",
+          "Collect sizes over pads by position group and compare them against the size chart.",
+          "Review both faces of the mockup and confirm number contrast on the light side.",
+          "Write the side rule on the practice plan and the locker room board, for example dark side is offense, light side is scout defense.",
+          "Issue each player one jersey, and have the equipment manager log the number and size for the season.",
+        ],
+        bullets: [
+          "Call the side by color, not by unit name, so a call of \"light side\" means the same thing to every player.",
+          "Have scout players flip at the start of team period rather than mid-drill.",
+          "Keep a small bag of spares in each size at the field for players who forget theirs.",
+        ],
+      },
+      {
+        heading: "Washing and storing double-layer jerseys",
+        paragraphs: [
+          "A reversible goes through more washes than any game jersey you own, so care routine matters. Wash them inside out on a cold or warm cycle with a mild detergent, skip fabric softener because it can coat performance fabric and slow drying, and avoid chlorine bleach on colored faces. Hang them or tumble dry on low; high heat is harder on polyester than the washer is.",
+          "The double layer takes longer to dry than a single mesh top. If jerseys go back into a closed bag damp, they will smell by the second week. Give them a rack or a laundry bag hung open in the equipment room overnight, and wash them the same day after any practice in the heat.",
+          "Keep one stack per color facing out so the bins match your side system. It sounds fussy, but it saves the minute at the start of practice when 60 players are digging for the right side.",
+        ],
+      },
+      {
+        heading: "Before you place the order",
+        paragraphs: [
+          "Bring three things to the quote: the color pair you tested in grayscale, the number list for both faces, and a size list measured over pads. With those in hand, the mockup review is quick and the jerseys arrive ready for team periods instead of needing a reorder.",
+          "When you are ready, send your roster count and colors through the [reversible football jerseys](/reversible-football-jerseys/) page for a free quote and a mockup of both sides.",
+        ],
+      },
+    ],
+    faq: [
+      { q: "Can reversible practice jerseys be worn in games?", a: "Some youth and 7-on-7 leagues allow them, but most tackle leagues expect a single game jersey with numbers that meet their rule book. Ask your league or game official before using a reversible on game day. For UIL varsity games, plan on a separate game set." },
+      { q: "Does the color of one side show through the other?", a: "On a well-made double-layer jersey the second layer is there to block the first color, so the faces stay distinct. A very light face over a very dark one is the pairing to check most closely. Look at a sample in direct sun before ordering the full roster." },
+      { q: "How many spare reversibles should a team keep?", a: "Most programs keep a few spares in each common size plus one or two in the largest sizes. Spares cover new players who join mid-season, jerseys torn in practice and the player who leaves one at home. Losing a full team period to a missing jersey costs more than the spare." },
+      { q: "Are reversible jerseys heavier than mesh practice tops?", a: "Yes, a little, because they are two layers of fabric instead of one. Players notice the difference most in the first weeks of summer practice. That is why many staffs use them for team periods and let players go without them during conditioning." },
+      { q: "Can youth players use the same reversible jerseys as high school players?", a: "The design can be the same, but youth players need youth sizes so the jersey does not hang past the hips and catch hands. Reversibles are made in sizes from Youth XS through Adult 4XL. Order youth and adult sizes as separate size runs on the same design." },
+      { q: "Should the scout team side match our next opponent?", a: "You cannot match every opponent, but a neutral side such as white or black covers most of them. Some staffs order a second set in a color common in their district. The aim is a look that helps players see the picture they will face on Friday." },
+      { q: "Do reversible jerseys need different artwork for each side?", a: "Each face is printed as its own piece of artwork, so the number color, trim and any logo can differ between sides. Most programs keep the layout the same and only swap colors. Review both faces of the mockup before approving." },
+      { q: "Can I add a school logo to both sides?", a: "Yes, a logo can be printed on each face as part of the sublimated design. Keep it small enough that it does not compete with the number. On the light face, use a logo version with a dark outline so it stays visible." },
+      { q: "How should reversibles be labeled so players do not swap them?", a: "Printing the same number on both faces is the simplest system, since each player keeps the same number all season. Log the number and size on a roster sheet held by the equipment manager. Players then grab their own jersey from a numbered bin or hook." },
+      { q: "What happens if a player outgrows a reversible mid-season?", a: "Move the player into a spare in the next size up and log the change on the roster sheet. If keeping the same number matters, add that number to your next order in the larger size. Ordering a few larger spares at the start avoids most of these swaps." },
+      { q: "Are reversible jerseys worth it for flag football?", a: "They can be, especially for practice groups that need to split into two teams quickly. For games, flag leagues usually have their own jersey and flag belt requirements. Check those rules before deciding whether the reversible doubles as the game jersey." },
+    ],
+    related: ["football-jersey-fabric-guide", "custom-names-and-numbers-on-football-jerseys"],
+  },
 ];
+
+/** The default share image createMetadata uses, so older posts keep theirs. */
+export const DEFAULT_POST_IMAGE = "/assets/football team kits/1.jpg";
 
 export function getBlogPost(slug: string): BlogPost | undefined {
   return blogPosts.find((p) => p.slug === slug);
