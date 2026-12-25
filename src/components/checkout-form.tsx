@@ -127,11 +127,9 @@ export function CheckoutForm() {
     if (artworkError) return;
 
     const formEl = event.currentTarget;
-    const website = new FormData(formEl).get("website");
-    if (typeof website === "string" && website.trim() !== "") {
-      router.push("/order-confirmed/");
-      return;
-    }
+    // Hidden from people, but a browser's autofill can fill it. It is sent on so
+    // the API can label the order "[Possible spam]"; it is never dropped here.
+    const website = String(new FormData(formEl).get("website") ?? "");
 
     const found = validate(form);
     if (Object.keys(found).length) {
@@ -153,6 +151,7 @@ export function CheckoutForm() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          website,
           contact: {
             name: form.name,
             email: form.email,

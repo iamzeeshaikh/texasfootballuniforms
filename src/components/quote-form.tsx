@@ -87,12 +87,9 @@ export function QuoteForm() {
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    // Honeypot: hidden from people, so anything in it came from a bot.
-    const website = new FormData(event.currentTarget).get("website");
-    if (typeof website === "string" && website.trim() !== "") {
-      router.push("/thank-you/");
-      return;
-    }
+    // Hidden from people, but a browser's autofill can fill it. It is sent on so
+    // the API can label the enquiry "[Possible spam]"; it is never dropped here.
+    const website = String(new FormData(event.currentTarget).get("website") ?? "");
 
     const found = validate(form);
     if (Object.keys(found).length) {
@@ -119,6 +116,7 @@ export function QuoteForm() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          website,
           subject: `Quote Request: ${form.product || "Custom Football Uniforms"}`,
           name: form.name,
           organization: form.organization,
