@@ -79,6 +79,8 @@ type PriceNotesProps = {
   /** "jersey", "set", "pair" — the unit the starting price is quoted in. */
   unit: string;
   minimum: number;
+  /** Gloves have no jersey knit or stitched numbers, so they get their own lines. */
+  gloves?: boolean;
 };
 
 /**
@@ -93,7 +95,7 @@ type PriceNotesProps = {
  * lines. Nothing was removed and no new claim was added: every line below is
  * the sentence that was already there.
  */
-export function PriceNotes({ unit, minimum }: PriceNotesProps) {
+export function PriceNotes({ unit, minimum, gloves = false }: PriceNotesProps) {
   const drivers = [
     {
       title: "Quantity",
@@ -124,6 +126,32 @@ export function PriceNotes({ unit, minimum }: PriceNotesProps) {
       ],
     },
   ];
+
+  if (gloves) {
+    drivers[0].summary = "More pairs, lower price per pair.";
+    drivers[0].points = [
+      "Setup is spread across every pair, so a larger order pays less per pair.",
+      "Tell us your real pair count and we quote that quantity, not the minimum.",
+    ];
+    drivers[1] = {
+      ...drivers[1],
+      title: "Artwork",
+      summary: "Palm, back of hand, or both.",
+      points: [
+        "Logos are applied by heat transfer with color-matched accents.",
+        "Your quote is based on the artwork you want on each side of the glove.",
+      ],
+    };
+    drivers[2] = {
+      ...drivers[2],
+      title: "Material",
+      summary: "Grip palm, stretch back.",
+      points: [
+        "The starting price is our standard glove: a synthetic grip palm with a stretch backhand.",
+        "If you need a different build, ask and we will confirm what is possible before you order.",
+      ],
+    };
+  }
 
   return (
     <section className="surface-card mt-8 p-6 sm:p-8" id="what-changes-the-price">

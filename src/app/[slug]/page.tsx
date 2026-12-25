@@ -12,6 +12,7 @@ import { FaqAccordion } from "@/components/faq-accordion";
 import { PriceFacts, PriceNotes } from "@/components/price-facts";
 import { ProductLeadForm } from "@/components/product-lead-form";
 import { RelatedGuides } from "@/components/related-guides";
+import { DesignYourGloves } from "@/components/design-your-gloves";
 import { DesignYourUniform } from "@/components/design-your-uniform";
 import {
   buildFaqSchema,
@@ -80,6 +81,10 @@ export default async function ProductPage({ params }: ProductPageProps) {
   // "All Categories", which told Google and the reader nothing about where
   // the page sits.
   const categoryGroup = getCategoryGroup(product);
+  // The glove page has its own design section and reads in a different order:
+  // design first, then the query-led sections, then the longer copy. The H1
+  // differs from `product.name`, which also feeds the Merchant listing.
+  const isGloves = product.slug === "football-gloves";
   const crumbs = [
     { name: "Home", path: "/" },
     { name: categoryGroup, path: `/categories/${getCategorySlug(categoryGroup)}/` },
@@ -97,10 +102,12 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 Custom Football Apparel in Texas
               </p>
               <h1 className="mt-5 text-5xl text-[var(--color-navy)] sm:text-6xl">
-                {product.name}
+                {isGloves ? "Custom Football Gloves" : product.name}
               </h1>
               <PriceFacts facts={getPriceFacts(product)} rush />
-              <p className="mt-6 text-lg">{product.shortDescription}</p>
+              <p className="mt-6 text-lg">
+                {isGloves && moneyPage ? moneyPage.lead : product.shortDescription}
+              </p>
               <div className="mt-8 flex flex-col gap-4 sm:flex-row">
                 <a
                   href="#quote-form"
@@ -109,10 +116,14 @@ export default async function ProductPage({ params }: ProductPageProps) {
                   Get a Quote
                 </a>
                 <Link
-                  href={`/design-your-uniform/?product=${designGarmentForProduct(product.slug) ?? product.slug}`}
+                  href={
+                    isGloves
+                      ? "#design-your-gloves"
+                      : `/design-your-uniform/?product=${designGarmentForProduct(product.slug) ?? product.slug}`
+                  }
                   className="inline-flex items-center justify-center rounded-full border-2 border-[var(--color-navy)] px-6 py-3 text-sm font-semibold uppercase tracking-[0.14em] text-[var(--color-navy)] transition hover:bg-[var(--color-navy)] hover:text-white"
                 >
-                  Design this uniform
+                  {isGloves ? "Design your gloves" : "Design this uniform"}
                 </Link>
                 <Link
                   href="/all-categories/"
@@ -160,7 +171,9 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 `Minimum 10 per design, so a single squad can order`,
                 `Free digital mockup within 24 hours of your request`,
                 `${product.turnaround.charAt(0).toUpperCase()}${product.turnaround.slice(1)}`,
-                "Roster personalization built into production, not added after",
+                isGloves
+                  ? "Your logo on the palm, the back of the hand, or both"
+                  : "Roster personalization built into production, not added after",
                 "Free shipping anywhere in the US, usually 2 to 5 business days after dispatch",
               ].map((item) => (
                 <div key={item} className="flex gap-3">
@@ -172,8 +185,21 @@ export default async function ProductPage({ params }: ProductPageProps) {
           </div>
         </section>
 
+        {isGloves ? (
+          <>
+            <DesignYourGloves
+              colors={designOptions.colors}
+              price={product.fromPrice}
+              minimum={moqCount(product)}
+              photo={product.heroImage}
+            />
+            {moneyPage ? <MoneySections page={moneyPage} hideLead /> : null}
+          </>
+        ) : null}
+
         <section className="mt-12 grid gap-10 lg:grid-cols-[1.08fr_0.92fr]">
           <article className="surface-card order-2 min-w-0 p-8 sm:p-10 lg:order-none">
+            {isGloves ? <p className="mb-10 text-lg">{product.shortDescription}</p> : null}
             {longSections.map((section) => (
               <div key={section.heading} className="mb-10 last:mb-0">
                 <h2 className="text-4xl text-[var(--color-navy)]">{section.heading}</h2>
@@ -250,18 +276,20 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 >
                   football uniform size chart
                 </Link>{" "}
-                covers jerseys, pants and warm-ups from youth XS to adult 5XL, and a free loaner
-                sizing kit is available before you order.
+                {isGloves
+                  ? "covers jerseys, pants and warm-ups. Gloves are sized separately by hand length and width, and we send sizing guidance before you order."
+                  : "covers jerseys, pants and warm-ups from youth XS to adult 5XL, and a free loaner sizing kit is available before you order."}
               </p>
             </div>
 
           </div>
         </section>
 
-        {moneyPage ? <MoneySections page={moneyPage} /> : null}
+        {moneyPage && !isGloves ? <MoneySections page={moneyPage} /> : null}
 
-        <PriceNotes unit={product.priceUnit} minimum={moqCount(product)} />
+        <PriceNotes unit={product.priceUnit} minimum={moqCount(product)} gloves={isGloves} />
 
+        {isGloves ? null : (
         <DesignYourUniform
           options={designOptions}
           productName={product.name}
@@ -269,6 +297,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
           preselectAddOn={designAddOnForProduct(product.slug)}
           heading={`Design your ${product.name.toLowerCase()}`}
         />
+        )}
 
         {/* The questions and answers come from the same `product.faqs` array
             that builds the FAQPage schema below, so collapsing them cannot put

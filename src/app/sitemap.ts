@@ -45,7 +45,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const productEntries = getAllProducts().map((product) => ({
     url: `${SITE_URL}/${product.slug}/`,
-    lastModified: at("products"),
+    lastModified: at(product.slug === "football-gloves" ? "gloves" : "products"),
     changeFrequency: "weekly" as const,
     priority: 0.9,
   }));

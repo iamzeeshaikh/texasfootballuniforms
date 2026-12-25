@@ -3,18 +3,38 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 
 import type { MoneyPage } from "@/lib/money-pages";
 
+/** Turns [label](/path/) inside a paragraph into a link. */
+function withLinks(text: string) {
+  return text.split(/(\[[^\]]+\]\(\/[^)]*\))/).map((part, index) => {
+    const match = part.match(/^\[([^\]]+)\]\((\/[^)]*)\)$/);
+    return match ? (
+      <Link
+        key={index}
+        href={match[2]}
+        className="font-semibold text-[var(--color-red)] underline decoration-[var(--color-gold)] underline-offset-4"
+      >
+        {match[1]}
+      </Link>
+    ) : (
+      part
+    );
+  });
+}
+
 /**
  * Renders the query-led sections from src/lib/money-pages.ts: H2s that use the
  * wording people actually search, a table or list per page, and the cluster
  * links. Sits alongside the page's existing long-form copy, never instead of
  * it.
  */
-export function MoneySections({ page }: { page: MoneyPage }) {
+export function MoneySections({ page, hideLead = false }: { page: MoneyPage; hideLead?: boolean }) {
   return (
     <section className="mt-12">
-      <p className="max-w-3xl text-lg text-[var(--color-navy-soft)]">{page.lead}</p>
+      {hideLead ? null : (
+        <p className="max-w-3xl text-lg text-[var(--color-navy-soft)]">{page.lead}</p>
+      )}
 
-      <div className="mt-8 space-y-8">
+      <div className={hideLead ? "space-y-8" : "mt-8 space-y-8"}>
         {page.blocks.map((block) => (
           <article key={block.heading} className="surface-card p-8 sm:p-10">
             <h2 className="text-4xl text-[var(--color-navy)]">{block.heading}</h2>
@@ -22,7 +42,7 @@ export function MoneySections({ page }: { page: MoneyPage }) {
             {block.kind === "prose" ? (
               <div className="mt-5 space-y-5">
                 {block.paragraphs.map((paragraph, index) => (
-                  <p key={index}>{paragraph}</p>
+                  <p key={index}>{withLinks(paragraph)}</p>
                 ))}
               </div>
             ) : null}
@@ -38,6 +58,7 @@ export function MoneySections({ page }: { page: MoneyPage }) {
                     </li>
                   ))}
                 </ul>
+                {block.outro ? <p className="mt-6">{block.outro}</p> : null}
               </>
             ) : null}
 
@@ -81,6 +102,7 @@ export function MoneySections({ page }: { page: MoneyPage }) {
         ))}
       </div>
 
+      {page.links.length ? (
       <div className="mt-8 surface-card p-8 sm:p-10">
         <h2 className="text-4xl text-[var(--color-navy)]">Where to Go Next</h2>
         <div className="mt-6 grid gap-4 md:grid-cols-2">
@@ -99,6 +121,7 @@ export function MoneySections({ page }: { page: MoneyPage }) {
           ))}
         </div>
       </div>
+      ) : null}
     </section>
   );
 }

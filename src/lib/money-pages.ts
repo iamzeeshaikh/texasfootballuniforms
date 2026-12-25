@@ -12,8 +12,9 @@
  */
 
 export type MoneyBlock =
+  /** Paragraphs may carry [label](/path/) links. */
   | { kind: "prose"; heading: string; paragraphs: string[] }
-  | { kind: "bullets"; heading: string; intro?: string; bullets: string[] }
+  | { kind: "bullets"; heading: string; intro?: string; bullets: string[]; outro?: string }
   | {
       kind: "table";
       heading: string;
@@ -34,6 +35,39 @@ export type MoneyPage = {
 };
 
 export const moneyPages: Record<string, MoneyPage> = {
+  // 1,065 US impressions and no clicks in the 90 days to 2026-12-22, average
+  // position 51. The searches are about designing: "football glove design",
+  // "customizer", "youth", "receiver", "with logo".
+  "football-gloves": {
+    lead: "Design football gloves in your team colors, with your logo on the palm, the back of the hand or both. Gloves start from $32.99 per pair with a 10-pair minimum, in Youth S to Adult XL. You see a free mockup before anything is made.",
+    blocks: [
+      { kind: "prose", heading: "Custom Football Gloves With Your Logo", paragraphs: ["The back of the hand is the side people see during a play, so most teams put the main logo there. The palm suits a bigger idea, such as a mascot that joins up when both hands come together. Our [football glove design guide](/blog/football-glove-design-grip-fit-logo-placement/) shows how to place a logo so it stays readable on both sides."] },
+      { kind: "bullets", heading: "Back-of-Hand Designs That Read From the Stands", intro: "Four layouts that stay clear on a small surface:", bullets: [
+        "One large logo or mascot, centered below the knuckles",
+        "School initials in a thick block style",
+        "Stripes or a pattern that repeats your jersey trim",
+        "A solid team color with contrast fingers",
+      ], outro: "Fine lines and small text disappear once the hand moves. If your logo has a lot of detail, send a simplified version too, and we will show both on the mockup." },
+      { kind: "prose", heading: "Custom Receiver Gloves", paragraphs: ["Receivers need to feel the ball, so these gloves pair a synthetic grip palm with a stretch back that lets the fingers open fully. A close fit matters just as much, because loose fingertips get in the way of a catch. Gloves for a passing roster can carry the same colors as your [7-on-7 football uniforms](/7-on-7-football-uniforms/)."] },
+      { kind: "prose", heading: "Customized Youth Football Gloves", paragraphs: ["Youth gloves come in four sizes, Youth S to Youth XL, with the same design options as adult pairs. Measure each player's hand instead of guessing from age or jersey size. Keep youth artwork bold, since there is less room for it. Ordering for a full league team? Match the gloves to your [youth football uniforms](/youth-football-uniforms/)."] },
+      { kind: "bullets", heading: "Bulk Football Gloves for Teams", intro: "Ten pairs is the smallest order, and mixed sizes all count toward it. The price per pair drops as the order grows. For a quick quote, send us:", bullets: [
+        "Pair count and a size for each player",
+        "Team colors and your logo file",
+        "What goes on the palm and on the back",
+        "The date you need the gloves",
+      ], outro: "Production takes 1 to 2 weeks after you approve the design, and shipping is free in the US." },
+    ],
+    links: [],
+    faqs: [
+      { question: "Can I design my own football gloves online?", answer: "Yes. Choose your colors, artwork and roster size in the glove designer on this page and send it to us. We draw a free mockup within 24 hours, and nothing is made until you approve it." },
+      { question: "Can you put our logo on the gloves?", answer: "Yes. A logo can go on the back of the hand, on the palm, or across both palms so it reads when the hands come together. Send a PNG, JPG, PDF, AI or SVG file up to 3 MB." },
+      { question: "Do you make custom gloves for youth teams?", answer: "Yes. Sizes start at Youth S and run through Youth XL, then Adult S to Adult XL. Youth and adult pairs in the same design count toward the same 10-pair minimum." },
+      { question: "Can I order one custom pair?", answer: "No. The minimum is 10 pairs per design. A receiver group, or a few players sharing one design, can usually reach it." },
+      { question: "What artwork works best on the back of the hand?", answer: "Large, simple shapes. A mascot, initials or a bold pattern stays clear on a small surface. Thin lines and long words are hard to read, most of all on youth sizes." },
+      { question: "Do custom gloves cost less in bulk?", answer: "Yes. Gloves start from $32.99 per pair at 10 pairs, and the price per pair falls as the order grows. Send your real pair count and we quote that quantity." },
+    ],
+  },
+
   // 162 impressions, average position 58. The best single opportunity on the
   // site: a real page already exists and ranks nowhere.
   "reversible-football-jerseys": {

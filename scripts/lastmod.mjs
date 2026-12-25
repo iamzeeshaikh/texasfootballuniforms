@@ -25,6 +25,7 @@ const OUT = path.join(ROOT, "src/data/lastmod.json");
 const SOURCES = {
   home: ["src/app/page.tsx"],
   products: ["src/lib/catalog.ts", "src/lib/product-meta.ts", "src/app/[slug]/page.tsx"],
+  gloves: ["src/components/design-your-gloves.tsx"],
   categories: ["src/lib/catalog.ts", "src/app/categories/[category]/page.tsx"],
   cities: ["src/data/locations.ts", "src/components/city-location.tsx"],
   locations: ["src/app/locations/page.tsx", "src/data/locations.ts"],

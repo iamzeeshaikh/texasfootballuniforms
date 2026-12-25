@@ -88,9 +88,9 @@ export const productMeta: Record<string, { title: string; description: string }>
       "Custom flag football uniforms, jersey and shorts, for Texas leagues and tournaments. Minimum 10 per design, 1 to 2 weeks, free mockup in 24 hours.",
   },
   "football-gloves": {
-    title: "Custom Football Gloves in Texas | Team Colors & Logos",
+    title: "Custom Football Gloves | Design Yours With Team Logo",
     description:
-      "Custom football gloves with your Texas team's colors and logo on the palm and back. Minimum 10 per design, 1 to 2 weeks, free mockup in 24 hours.",
+      "Design custom football gloves with your logo, team colors and back-of-hand artwork. Youth and adult sizes, 10-pair minimum, free mockup in 24 hours.",
   },
   "football-hoodies": {
     title: "Custom Football Hoodies in Texas | Team & Sideline Hoodies",
